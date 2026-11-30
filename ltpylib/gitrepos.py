@@ -274,6 +274,7 @@ def add_git_dirs(
   recursion_includes: Sequence[str] = None,
   recursion_excludes: Sequence[str] = FIND_REPOS_RECURSION_EXCLUDES,
   include_worktrees: bool = False,
+  include_worktrees_only: bool = False,
 ) -> List[Path]:
   for git_dir in add_dir:
     if not git_dir.is_dir():
@@ -295,13 +296,16 @@ def add_git_dirs(
       if git_repo in git_repos:
         continue
 
-      git_repos.append(git_repo)
-
       if include_worktrees:
+        if not include_worktrees_only:
+          git_repos.append(git_repo)
+
         for worktree in list_linked_worktrees(git_repo):
-          if worktree in git_repos:
+          if worktree in git_repos or worktree == git_repo:
             continue
 
           git_repos.append(worktree)
+      else:
+        git_repos.append(git_repo)
 
   return git_repos
