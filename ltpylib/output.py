@@ -302,6 +302,8 @@ def dicts_to_markdown_table(
   fields_order_from_included: bool = False,
   modify_in_place: bool = False,
   convert_booleans_to_string: bool = False,
+  format_floats: str = None,
+  format_ints: bool = True,
 ) -> str:
   import tabulate
 
@@ -333,6 +335,8 @@ def dicts_to_markdown_table(
     showindex=showindex,
     headers=headers if headers is not None and len(headers) > 0 else data_frame.columns,
     tablefmt=tablefmt,
+    intfmt="," if format_ints else "",
+    floatfmt=format_floats if format_floats else "g",
   )
 
 
